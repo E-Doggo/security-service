@@ -8,6 +8,7 @@ import com.dharbor.bootcamp.security_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
@@ -27,5 +28,9 @@ public class UserService {
 
     public UserResponse getUserById(@PathVariable Long id) {
         return userMapper.toUserResponse(userRepository.findById(id));
+    }
+
+    public void store(MultipartFile file) {
+
     }
 }

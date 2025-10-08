@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.multipart.MultipartFile;
 
 @FeignClient(name = "security-service")
 public interface UserControllerClient {
@@ -17,4 +18,6 @@ public interface UserControllerClient {
     ResponseEntity<UserResponse> createUser(@RequestBody UserCreateRequest userRequest);
 
     ResponseEntity<UserResponse> getUserById(@PathVariable Long id);
+
+    ResponseEntity<String> uploadFile(MultipartFile file);
 }
