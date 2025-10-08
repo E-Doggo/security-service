@@ -1,6 +1,5 @@
 package com.dharbor.bootcamp.security_service.controller;
 
-import com.dharbor.bootcamp.security_service.clients.UserControllerClient;
 import com.dharbor.bootcamp.security_service.dto.entity.User;
 import com.dharbor.bootcamp.security_service.dto.request.UserCreateRequest;
 import com.dharbor.bootcamp.security_service.dto.response.UserResponse;
@@ -15,25 +14,23 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @RestController
 @RequiredArgsConstructor
-public class UserController implements UserControllerClient {
+@RequestMapping("/users")
+public class UserController {
 
     private final UserService userService;
 
-    @Override
     @GetMapping("")
     public ResponseEntity<String> getUserTest(){
         return ResponseEntity.ok("Hello World");
     }
 
-    @Override
     @PostMapping("/create")
-    public ResponseEntity<UserResponse> createUser(UserCreateRequest userRequest) {
+    public ResponseEntity<UserResponse> createUser(@RequestBody UserCreateRequest userRequest) {
         final UserResponse user = userService.createUser(userRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
 
-    @Override
     @GetMapping("/fetch/{id}")
     public ResponseEntity<UserResponse> getUserById(@PathVariable("id") Long id) {
         return ResponseEntity.ok().body(userService.getUserById(id));
